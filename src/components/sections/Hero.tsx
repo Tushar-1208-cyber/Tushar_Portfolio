@@ -35,7 +35,7 @@ const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const roles = ["Full Stack Developer", "Backend Engineer", "Problem Solver", "System Design Enthusiast"];
+const roles = ["AI & Software Developer", "AI Application Builder", "Full Stack Engineer", "Backend & API Developer"];
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -131,144 +131,137 @@ export default function Hero() {
       <div className="absolute bottom-[20%] right-[10%] w-[40rem] h-[40rem] gradient-blob bg-[#7c3aed]/10 z-0 animate-pulse" />
 
       {/* Main hero typography card container */}
-      <div className="flex-1 flex flex-col items-center justify-center p-4 max-w-7xl mx-auto z-20 w-full pt-16 relative">
+      <div className="flex-1 flex flex-col items-center justify-center p-4 max-w-7xl mx-auto z-20 w-full pt-16 pb-28 sm:pb-24 relative">
         {/* Animated tag badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs uppercase tracking-[0.25em] font-medium font-poppins mb-6 shadow-[0_0_15px_rgba(0,247,255,0.08)]"
+          className="px-4 py-1.5 rounded-full border border-accent/35 bg-accent/10 text-purple-300 text-xs uppercase tracking-[0.22em] font-medium font-poppins mb-5 shadow-[0_0_15px_rgba(124,58,237,0.15)]"
         >
-          Available for Opportunities
+          Open to AI-Agentic & Software Internships
         </motion.div>
 
-        {/* Serif Headline: Ship and Scale */}
+        {/* Primary Headline */}
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}
-          className="text-center text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-white leading-[1.05] tracking-tight px-4 max-w-5xl"
-          style={{ fontFamily: "var(--font-cormorant)" }}
+          transition={{ delay: 0.15, duration: 0.8, ease: "easeOut" }}
+          className="text-center text-4xl sm:text-5xl md:text-7xl lg:text-[5.25rem] text-white leading-[1.06] tracking-tight px-4 max-w-5xl font-bold font-outfit"
         >
-          <span className="font-light italic text-white/90">Fast enough to </span>
-          <span className="font-semibold not-italic text-white">ship.</span>
-          <br className="hidden md:block"/>
-          <span className="font-light italic text-white/90"> Sharp enough to </span>
-          <span className="font-semibold not-italic text-white">scale.</span>
+          AI &amp;{" "}
+          <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+            Software Developer
+          </span>
         </motion.h1>
 
-        {/* Gooey connected CTA, View Projects and Resume link */}
+        {/* Supporting Headline */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.8, ease: "easeOut" }}
+          className="mt-4 text-center text-xl sm:text-2xl md:text-3xl text-neutral-200 font-light tracking-tight px-4 max-w-3xl"
+          style={{ fontFamily: "var(--font-cormorant)" }}
+        >
+          Building Intelligent Applications &amp; AI-Powered Solutions.
+        </motion.p>
+
+        {/* Short Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.32, duration: 0.8, ease: "easeOut" }}
+          className="mt-4 text-center text-sm sm:text-base text-neutral-400 font-poppins leading-relaxed max-w-2xl px-4"
+        >
+          I build intelligent applications, AI-powered solutions, and scalable web experiences. Passionate about solving real-world problems through AI, automation, and modern software development.
+        </motion.p>
+
+        {/* Primary CTA Buttons: View My Projects, Explore GitHub, Contact Me */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-          className="mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 flex-wrap justify-center"
+          className="mt-8 flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 flex-wrap justify-center"
         >
-          {/* Sumeet-Style Gooey "Let's Connect" Button */}
-          <a 
+          {/* 1. View My Projects */}
+          <button
+            onClick={() => scrollToSection("projects")}
+            className="group relative flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white text-sm font-semibold font-poppins tracking-wide transition-all duration-300 shadow-[0_0_24px_rgba(124,58,237,0.35)] hover:shadow-[0_0_30px_rgba(124,58,237,0.5)] cursor-pointer"
+          >
+            <span>View My Projects</span>
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+          </button>
+
+          {/* 2. Explore GitHub */}
+          <a
+            href="https://github.com/Tushar-1208-cyber"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] hover:border-violet-400/50 text-white text-sm font-semibold font-poppins tracking-wide transition-all duration-300 cursor-pointer"
+          >
+            <Github className="h-4 w-4 text-violet-400 group-hover:scale-110 transition-transform" />
+            <span>Explore GitHub</span>
+          </a>
+
+          {/* 3. Contact Me */}
+          <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection("contact");
             }}
-            className="group relative overflow-hidden rounded-full bg-gradient-to-b from-white/12 to-white/3 px-1 py-1 transition-all duration-300 hover:shadow-[0px_0px_30px_rgba(0,247,255,0.25)] hover:border-primary/50"
-            style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+            className="flex items-center gap-2 px-6 py-3 rounded-full border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400/60 text-blue-200 hover:text-white text-sm font-semibold font-poppins tracking-wide transition-all duration-300 cursor-pointer"
           >
-            {/* SVG Gooey Filter */}
-            <svg aria-hidden="true" className="absolute h-0 w-0" style={{ position: "absolute" }}>
-              <defs>
-                <filter id="connect-goo">
-                  <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-                  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
-                </filter>
-              </defs>
-            </svg>
-            
-            <span aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ filter: "url(#connect-goo)" }}>
-              <span className="absolute inset-y-0 right-0 w-0 rounded-full bg-white transition-all duration-500 ease-out group-hover:w-full" />
-              <span className="absolute top-1/2 right-[-12%] h-4 w-4 -translate-y-[180%] rounded-full bg-white transition-all duration-[350ms] ease-out group-hover:right-[100%]" />
-              <span className="absolute top-1/2 right-[-12%] h-5 w-5 translate-y-[90%] rounded-full bg-white transition-all duration-[550ms] ease-out group-hover:right-[80%]" />
-            </span>
-            
-            <div className="relative flex items-center gap-6 pl-6 pr-1 py-1">
-              <span className="font-semibold text-white text-sm tracking-wide font-poppins transition-colors duration-400 group-hover:text-black">
-                Let&apos;s Connect
-              </span>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all duration-400 group-hover:scale-[0.9]">
-                <ArrowRight className="h-5 w-5 text-black -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
-              </div>
-            </div>
-          </a>
-
-          {/* View Projects link */}
-          <button 
-            onClick={() => scrollToSection("projects")}
-            className="text-neutral-400 hover:text-primary hover:tracking-wide transition-all duration-300 text-sm font-medium tracking-widest font-poppins uppercase cursor-pointer px-4 py-2"
-          >
-            View Projects
-          </button>
-
-          {/* Download Resume Link */}
-          <a 
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Tushar_Gupta_Resume.pdf"
-            className="px-5 py-2.5 rounded-full border border-white/10 hover:border-primary/50 text-xs font-semibold uppercase tracking-widest font-poppins text-neutral-300 hover:text-white bg-white/[0.02] hover:bg-white/[0.06] transition-all flex items-center gap-2 cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(0,247,255,0.15)]"
-          >
-            <FileText className="w-3.5 h-3.5 text-primary" />
-            Download Resume
+            <span>Contact Me</span>
           </a>
         </motion.div>
 
-        {/* Prominent High-Visibility Social Channels */}
+        {/* Secondary Social & Resume Row */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-7 flex items-center justify-center gap-3 sm:gap-4 flex-wrap"
+          className="mt-6 flex items-center justify-center gap-3 flex-wrap"
         >
           <a
-            href="https://github.com/Tushar-1208-cyber"
+            href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2.5 px-4 py-2 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-primary/50 text-neutral-300 hover:text-white transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(0,247,255,0.25)] hover:-translate-y-0.5 cursor-pointer"
+            download="Tushar_Gupta_Resume.pdf"
+            className="px-4 py-2 rounded-2xl border border-white/10 hover:border-violet-400/50 text-xs font-semibold uppercase tracking-widest font-poppins text-neutral-300 hover:text-white bg-white/[0.02] hover:bg-white/[0.06] transition-all flex items-center gap-2 cursor-pointer"
           >
-            <Github className="h-5 w-5 text-primary group-hover:scale-110 transition-transform" />
-            <span className="text-xs font-semibold tracking-wider font-poppins">GitHub</span>
-            <span className="text-[10px] font-mono text-neutral-500 group-hover:text-primary transition-colors">↗</span>
+            <FileText className="w-3.5 h-3.5 text-violet-400" />
+            Resume
           </a>
 
           <a
             href="https://www.linkedin.com/in/tushar-gupta-52b6a5292/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2.5 px-4 py-2 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#0a66c2]/60 text-neutral-300 hover:text-white transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(10,102,194,0.3)] hover:-translate-y-0.5 cursor-pointer"
+            className="group flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#0a66c2]/60 text-neutral-300 hover:text-white transition-all duration-300 cursor-pointer"
           >
-            <Linkedin className="h-5 w-5 text-[#0a66c2] group-hover:scale-110 transition-transform" />
+            <Linkedin className="h-4 w-4 text-[#0a66c2] group-hover:scale-110 transition-transform" />
             <span className="text-xs font-semibold tracking-wider font-poppins">LinkedIn</span>
-            <span className="text-[10px] font-mono text-neutral-500 group-hover:text-[#0a66c2] transition-colors">↗</span>
           </a>
 
           <a
             href="https://leetcode.com/u/tushargupta1208/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2.5 px-4 py-2 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-amber-500/60 text-neutral-300 hover:text-white transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:-translate-y-0.5 cursor-pointer"
+            className="group flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-amber-500/60 text-neutral-300 hover:text-white transition-all duration-300 cursor-pointer"
           >
-            <Code className="h-5 w-5 text-amber-500 group-hover:scale-110 transition-transform" />
+            <Code className="h-4 w-4 text-amber-500 group-hover:scale-110 transition-transform" />
             <span className="text-xs font-semibold tracking-wider font-poppins">LeetCode</span>
-            <span className="text-[10px] font-mono text-neutral-500 group-hover:text-amber-500 transition-colors">↗</span>
           </a>
         </motion.div>
       </div>
 
-      {/* Floating typing typewriter subtitle (fixed at bottom-center above fold) */}
+      {/* Floating typing typewriter subtitle */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6, duration: 0.8 }}
-        className="absolute bottom-28 sm:bottom-20 inset-x-0 z-30 flex items-center justify-center gap-x-2 text-sm sm:text-base text-neutral-400 px-6 font-semibold"
+        className="relative sm:absolute sm:bottom-10 inset-x-0 z-30 flex items-center justify-center gap-x-2 text-sm sm:text-base text-neutral-400 px-6 pb-20 sm:pb-0 font-semibold"
       >
         <span className="whitespace-nowrap font-poppins text-xs md:text-sm tracking-widest uppercase">
           Hello, I&apos;m Tushar Gupta, a
