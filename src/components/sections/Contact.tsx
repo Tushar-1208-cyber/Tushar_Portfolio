@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Phone, Mail, MapPin, Sparkles, CheckCircle2, Copy, Check, MessageSquare } from "lucide-react";
+import { Send, Phone, Mail, MapPin, Sparkles, CheckCircle2, Copy, Check, MessageSquare, FileText, Code2, ExternalLink } from "lucide-react";
 import confetti from "canvas-confetti";
 
 export default function Contact() {
@@ -180,8 +180,44 @@ export default function Contact() {
               ))}
             </div>
 
-            <div className="text-neutral-600 text-xs font-mono select-none hidden lg:block">
-              {/* SECURE PROTOCOL MOUNTED */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <a
+                href="https://github.com/Tushar-1208-cyber"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-violet-400/50 text-xs font-mono text-neutral-300 hover:text-white transition-all"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/tushar-gupta-52b6a5292/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-blue-400/50 text-xs font-mono text-neutral-300 hover:text-white transition-all"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
+              <a
+                href="https://leetcode.com/u/tushargupta1208/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-amber-400/50 text-xs font-mono text-neutral-300 hover:text-white transition-all"
+              >
+                <Code2 className="h-3.5 w-3.5 text-amber-400" />
+                <span>LeetCode</span>
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Tushar_Gupta_Resume.pdf"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-violet-500/35 bg-violet-500/10 hover:bg-violet-500/20 text-xs font-mono text-violet-200 hover:text-white transition-all"
+              >
+                <FileText className="h-3.5 w-3.5 text-violet-300" />
+                <span>Resume</span>
+              </a>
             </div>
           </div>
 
