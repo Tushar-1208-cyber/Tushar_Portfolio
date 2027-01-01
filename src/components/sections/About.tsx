@@ -69,24 +69,32 @@ export default function About() {
 
           {/* Heading with Instrument Serif Styling */}
           <h2 
-            className="text-5xl md:text-7xl text-white leading-[1.05] tracking-tight font-extralight"
+            className="text-4xl sm:text-5xl md:text-6xl text-white leading-[1.08] tracking-tight font-extralight"
             style={{ fontFamily: "var(--font-instrument)" }}
           >
-            I&apos;m Tushar, a <br />
-            <span className="mr-3 font-semibold text-white">creative</span>
-            <span className="inline-block relative italic pb-2 text-primary">
-              developer
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-primary rounded-full origin-left" />
-            </span>
+            Building{" "}
+            <span className="italic font-normal text-violet-400">intelligent</span>
+            <br />
+            <span className="font-semibold text-white">software systems</span>
           </h2>
 
+          {/* Education & Experience Snapshot */}
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+            <span className="px-3 py-1 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300">
+              B.Tech CSE · BML Munjal University (2027)
+            </span>
+            <span className="px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300">
+              Ex-UI/UX Intern @ Rannlab Technologies
+            </span>
+          </div>
+
           {/* Body Copy */}
-          <div className="space-y-5 text-neutral-400 text-base md:text-lg leading-relaxed max-w-xl font-poppins">
+          <div className="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed max-w-xl font-poppins">
             <p>
-              I lead with curiosity. Ownership keeps me sharp. I find complex problems, deconstruct them into clean systems, and build robust digital architectures.
+              I am a B.Tech Computer Science Engineering student at <span className="text-white font-medium">BML Munjal University</span> (graduating in 2027), focused on <span className="text-white font-medium">AI development, AI agents, workflow automation, backend engineering, and full-stack software development</span>.
             </p>
             <p>
-              Versatile by nature, I leverage modern developer tools to move fast, while keeping architectural integrity, technical judgment, and pixel-perfect decisions <span className="text-white font-medium">mine</span>.
+              My work spans practical AI-powered applications and end-to-end web systems—from fine-tuned local LLMs and multi-model RAG pipelines to FastAPI/Node.js backends and responsive React/Next.js interfaces. Previously, I completed a UI/UX Design Internship at <span className="text-white font-medium">Rannlab Technologies</span> (June–July 2025), designing interfaces and admin dashboards.
             </p>
           </div>
 
@@ -199,8 +207,8 @@ export default function About() {
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                     TUSHAR GUPTA
                   </div>
-                  <div className="text-[8px] sm:text-[9px] font-mono tracking-wider text-cyan-300 uppercase">
-                    SOFTWARE DEVELOPER | ARCHITECT
+                  <div className="text-[8px] sm:text-[9px] font-mono tracking-wider text-violet-300 uppercase">
+                    AI &amp; SOFTWARE DEVELOPER
                   </div>
                 </div>
 
