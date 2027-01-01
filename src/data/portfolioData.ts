@@ -4,6 +4,8 @@ export interface Project {
   subtitle: string;
   description: string;
   longDescription: string;
+  problemStatement?: string;
+  solution?: string;
   highlights?: string[];
   tags: string[];
   category: "AI/ML" | "Full Stack";
@@ -15,7 +17,6 @@ export interface Project {
 
 export interface SkillItem {
   name: string;
-  level: number;
   status?: string;
 }
 
@@ -24,6 +25,7 @@ export interface SkillCategory {
   title: string;
   badge: string;
   description: string;
+  isAIHighlighted?: boolean;
   skills: SkillItem[];
 }
 
@@ -43,11 +45,13 @@ export interface Job {
 export const portfolioData = {
   personal: {
     name: "Tushar Gupta",
-    role: "Full Stack & AI Developer",
-    tagline: "Fast enough to ship. Sharp enough to scale.",
+    role: "AI & Software Developer",
+    tagline: "Building Intelligent Applications & AI-Powered Solutions.",
+    description:
+      "I build intelligent applications, AI-powered solutions, and scalable web experiences. Passionate about solving real-world problems through AI, automation, and modern software development.",
     bio: [
-      "I lead with curiosity. Ownership keeps me sharp. I find complex problems, deconstruct them into clean systems, and build robust digital architectures.",
-      "Versatile by nature, I leverage modern developer ecosystems to build fast, scalable, and pixel-perfect applications."
+      "I am a B.Tech Computer Science Engineering student at BML Munjal University (graduating in 2027), focused on AI development, AI agents, workflow automation, backend engineering, and full-stack software development.",
+      "I build practical AI-powered applications and end-to-end web systems—ranging from local LLM fine-tuning and RAG pipelines to scalable REST APIs and modern React/Next.js interfaces. Previously, I worked as a UI/UX Design Intern at Rannlab Technologies (June–July 2025), designing interfaces and admin dashboards."
     ],
     stats: [
       { label: "DSA Solved", value: "225+" },
@@ -58,6 +62,7 @@ export const portfolioData = {
       linkedin: "https://www.linkedin.com/in/tushar-gupta-52b6a5292/",
       leetcode: "https://leetcode.com/u/tushargupta1208/",
       email: "tushargupta1208@gmail.com",
+      phone: "+91 9351635646",
       resume: "/resume.pdf",
       resumeDrive: "https://drive.google.com/file/d/1rTYt_5BwTcPd782tjRS1GH933kiPk3pg/view?usp=sharing"
     }
@@ -65,213 +70,261 @@ export const portfolioData = {
 
   skills: [
     {
-      id: "languages",
-      title: "Languages & Core CS",
-      badge: "ALGORITHMIC FOUNDATIONS",
-      description: "Strong algorithmic problem solving, modern multi-paradigm programming, and object-oriented software engineering.",
-      skills: [
-        { name: "C++", level: 92, status: "Advanced / DSA" },
-        { name: "Python", level: 90, status: "Full Stack / AI" },
-        { name: "JavaScript (ES6+)", level: 92, status: "Core Web" },
-        { name: "TypeScript", level: 88, status: "Type-Safe" },
-        { name: "SQL", level: 86, status: "Relational Queries" },
-        { name: "Data Structures & Algorithms", level: 94, status: "229+ Solved" },
-        { name: "OOPs & System Design", level: 88, status: "Architecture" }
-      ]
-    },
-    {
       id: "ai-ml",
-      title: "AI, GenAI & ML",
-      badge: "INTELLIGENT SYSTEMS",
-      description: "Building production-grade GenAI pipelines, local LLM fine-tuning with PyTorch, and NLP analytics engines.",
+      title: "AI / Machine Learning",
+      badge: "CORE AI FOCUS",
+      description: "Developing machine learning, deep learning, and NLP pipelines with Python, PyTorch, TensorFlow, and spaCy.",
+      isAIHighlighted: true,
       skills: [
-        { name: "Google Gemini AI", level: 92, status: "LLM APIs" },
-        { name: "TinyLlama 1.1B Fine-Tuning", level: 88, status: "Local Model" },
-        { name: "PyTorch & CUDA", level: 82, status: "GPU Accel" },
-        { name: "HuggingFace Transformers", level: 85, status: "Pipelines" },
-        { name: "Aspect-Based Sentiment (ABSA)", level: 88, status: "NLP Engine" },
-        { name: "Prompt Engineering", level: 92, status: "Orchestration" },
-        { name: "Bandit AST Security Scanner", level: 86, status: "Code Auditing" }
+        { name: "Machine Learning" },
+        { name: "Deep Learning" },
+        { name: "NLP" },
+        { name: "TensorFlow" },
+        { name: "PyTorch" },
+        { name: "Keras" },
+        { name: "Pandas" },
+        { name: "NumPy" },
+        { name: "spaCy" }
       ]
     },
     {
-      id: "frontend",
-      title: "Frontend Engineering",
-      badge: "MODERN INTERACTIVE UI",
-      description: "Crafting blazing fast, responsive, and pixel-perfect user interfaces with dynamic motion physics.",
+      id: "ai-dev",
+      title: "AI Development & Automation",
+      badge: "APPLIED AI & LLMS",
+      description: "Integrating LLMs, structured prompts, and external AI APIs into practical applications and automated workflows.",
+      isAIHighlighted: true,
       skills: [
-        { name: "React.js", level: 95, status: "Production" },
-        { name: "Next.js 15 (App Router)", level: 92, status: "SSR / SSG" },
-        { name: "Tailwind CSS", level: 96, status: "Styling Core" },
-        { name: "HTML5 & Modern CSS3", level: 95, status: "Semantic" },
-        { name: "Framer Motion", level: 90, status: "Fluid Motion" },
-        { name: "Three.js / 3D Canvas", level: 82, status: "Visual Shaders" }
+        { name: "LLM Integration" },
+        { name: "AI Application Development" },
+        { name: "Prompt Engineering" },
+        { name: "AI API Integration" },
+        { name: "Workflow Automation" }
+      ]
+    },
+    {
+      id: "languages",
+      title: "Programming Languages",
+      badge: "CORE LANGUAGES",
+      description: "Multi-paradigm programming across AI engineering, systems problem-solving, web development, and relational queries.",
+      skills: [
+        { name: "Python" },
+        { name: "C++" },
+        { name: "JavaScript" },
+        { name: "Java" },
+        { name: "SQL" }
       ]
     },
     {
       id: "backend",
-      title: "Backend & Systems",
-      badge: "SCALABLE APIS & WEBRTC",
-      description: "Architecting resilient server controllers, atomic database transactions, live WebRTC video, and Socket.io streams.",
+      title: "Backend Development",
+      badge: "APIS & SERVICES",
+      description: "Building structured backend services, authentication flows, and RESTful APIs for web and AI workloads.",
       skills: [
-        { name: "Node.js", level: 90, status: "Runtime" },
-        { name: "Express.js", level: 92, status: "Microservices" },
-        { name: "FastAPI", level: 86, status: "Async Python" },
-        { name: "RESTful API Architecture", level: 94, status: "Standard" },
-        { name: "WebRTC Video Streams", level: 84, status: "Live Audio/Video" },
-        { name: "Socket.io", level: 88, status: "Real-Time Chat" },
-        { name: "JWT & Secure Auth", level: 90, status: "Auth Guard" }
+        { name: "FastAPI" },
+        { name: "Node.js" },
+        { name: "Express.js" },
+        { name: "REST APIs" }
+      ]
+    },
+    {
+      id: "frontend",
+      title: "Frontend Development",
+      badge: "WEB INTERFACES",
+      description: "Building responsive, accessible user interfaces and full-stack MERN applications.",
+      skills: [
+        { name: "React" },
+        { name: "HTML" },
+        { name: "CSS" },
+        { name: "MERN Stack" }
       ]
     },
     {
       id: "databases",
-      title: "Databases & Cloud",
-      badge: "PERSISTENCE & SCHEMAS",
-      description: "Designing optimized data schemas, transactional database safety, and modern serverless PostgreSQL.",
+      title: "Databases",
+      badge: "DATA PERSISTENCE",
+      description: "Designing document and relational data models for production applications.",
       skills: [
-        { name: "MongoDB", level: 90, status: "NoSQL Core" },
-        { name: "PostgreSQL (Neon DB)", level: 85, status: "Serverless SQL" },
-        { name: "MySQL", level: 88, status: "Relational" },
-        { name: "Mongoose ODM", level: 92, status: "Data Models" },
-        { name: "Drizzle ORM", level: 86, status: "Edge Safe" },
-        { name: "Firebase", level: 84, status: "Cloud Backend" }
+        { name: "MongoDB" },
+        { name: "MySQL" },
+        { name: "Firebase" }
       ]
     },
     {
-      id: "devops",
-      title: "DevOps & Tooling",
-      badge: "INFRASTRUCTURE & CI/CD",
-      description: "Automating workflows with containerization, CI/CD pipelines, Git version control, and production deployments.",
+      id: "tools",
+      title: "Developer Tools",
+      badge: "WORKFLOW & DESIGN",
+      description: "Version control, containerization, Linux environments, and UI/UX prototyping.",
       skills: [
-        { name: "Docker", level: 84, status: "Containers" },
-        { name: "Git & GitHub", level: 94, status: "Version Control" },
-        { name: "Postman", level: 92, status: "API Testing" },
-        { name: "CI/CD Automation", level: 85, status: "Pipelines" },
-        { name: "Vercel Deployment", level: 90, status: "Edge Hosting" },
-        { name: "Linux / Bash", level: 82, status: "Command Line" }
-      ]
-    },
-    {
-      id: "design",
-      title: "UI/UX & Creative Tools",
-      badge: "PRODUCT DESIGN LAB",
-      description: "Translating complex functional requirements into intuitive wireframes, interactive design systems, and marketing assets.",
-      skills: [
-        { name: "Figma", level: 92, status: "Prototyping" },
-        { name: "Canva", level: 95, status: "Visual Assets" },
-        { name: "Admin Dashboard Design", level: 90, status: "VetGPT Experience" },
-        { name: "Wireframing & Mockups", level: 92, status: "Information Arch" }
+        { name: "Git" },
+        { name: "GitHub" },
+        { name: "Docker" },
+        { name: "Linux" },
+        { name: "VS Code" },
+        { name: "Figma" }
       ]
     }
-  ],
+  ] as SkillCategory[],
 
   projects: [
     {
+      id: "astro-ai",
+      title: "Astro-AI",
+      subtitle: "Privacy-First Educational Assistant Powered by Local Fine-Tuned LLM",
+      description: "On-device educational AI platform powered by a custom fine-tuned TinyLlama 1.1B model over FastAPI and Next.js. Delivers cloud-independent quiz generation, grading, and multi-lingual voice tutoring.",
+      longDescription: "Astro-AI is a privacy-focused educational platform utilizing a custom fine-tuned TinyLlama 1.1B Large Language Model. Built with Next.js 15 and a Python FastAPI backend, it runs locally on GPU/CPU without relying on external cloud LLM APIs.",
+      problemStatement: "Schools and educators often cannot send student data to external cloud LLM APIs due to privacy concerns and recurring token costs.",
+      solution: "Runs a custom fine-tuned TinyLlama 1.1B model locally behind a GPU-accelerated FastAPI inference service paired with a Next.js 15 interface for quizzes, grading, and voice-assisted tutoring.",
+      highlights: [
+        "Custom fine-tuned TinyLlama 1.1B LLM running locally (no cloud LLM dependency)",
+        "GPU-accelerated FastAPI backend with PyTorch and CUDA inference",
+        "Automated quiz generation, rubric creation, and smart assessment tools",
+        "Multi-lingual academic tutor with speech recognition and TTS support",
+        "Next.js 15 App Router frontend with TypeScript and Tailwind CSS"
+      ],
+      tags: ["Next.js 15", "FastAPI", "Python", "TinyLlama 1.1B", "PyTorch", "CUDA", "HuggingFace", "TailwindCSS"],
+      category: "AI/ML",
+      github: "https://github.com/Tushar-1208-cyber/Astro-AI--Gen-Ai_Project",
+      demo: "https://astro-ai-genai-fso7meubz-tushar-1208-cybers-projects.vercel.app",
+      imageClass: "from-violet-600/20 via-indigo-600/20 to-blue-600/20",
+      bentoClass: "md:col-span-2"
+    },
+    {
       id: "ai-website-generator",
       title: "AI Website Generator",
-      subtitle: "Prompt-to-Website AI Builder with Real-Time Preview Sandbox",
-      description: "Generates complete, modern, responsive websites from natural language prompts using Google Gemini AI, interactive chat refinement, live code playground, and Drizzle/Neon persistence.",
-      longDescription: "A high-performance full-stack web builder that translates plain English prompts into production-ready websites. Integrates Google's Gemini AI with an interactive chat interface to customize layouts in real time. Features full project persistence using Drizzle ORM and Neon Serverless PostgreSQL, Clerk authentication, and pre-built component kits built on Radix UI and Tailwind CSS.",
+      subtitle: "Prompt-to-Website AI Builder with Live Preview Sandbox",
+      description: "Generates responsive websites from natural language prompts using Google Gemini AI, featuring iterative chat refinement, a live code preview sandbox, and Drizzle/Neon persistence.",
+      longDescription: "A full-stack AI web builder that translates natural language prompts into responsive websites. Integrates Google Gemini AI with an interactive chat workflow to refine generated layouts, backed by Clerk authentication and Drizzle ORM with Neon PostgreSQL.",
+      problemStatement: "Rapidly prototyping and iterating on responsive web layouts from scratch slows down early-stage product development.",
+      solution: "Connects Google Gemini AI to a Next.js 15 editor and live preview sandbox, allowing users to generate, inspect, and iteratively refine layouts with session persistence.",
       highlights: [
-        "Natural language to complete responsive website generation with Google Gemini",
-        "Interactive real-time chat interface to iteratively tweak UI/UX",
-        "Live interactive code playground & preview sandbox",
-        "Clerk user authentication with project saving & session history",
+        "Natural language to responsive website generation using Google Gemini AI",
+        "Interactive chat-based UI refinement workflow",
+        "Live code editor and preview sandbox",
+        "Clerk authentication with saved project sessions",
         "Drizzle ORM + Neon Serverless PostgreSQL persistence"
       ],
       tags: ["Next.js 15", "Google Gemini AI", "TypeScript", "TailwindCSS", "Drizzle ORM", "Neon DB", "Clerk Auth"],
       category: "AI/ML",
       github: "https://github.com/Tushar-1208-cyber/AI-Website_Generator",
       demo: "https://ai-website-generator-gamma-gold.vercel.app",
-      imageClass: "from-cyan-500/20 via-blue-600/20 to-indigo-600/20",
-      bentoClass: "md:col-span-2"
-    },
-    {
-      id: "prescripto",
-      title: "Prescripto",
-      subtitle: "Enterprise Healthcare & Teleconsultation Platform",
-      description: "Production-grade doctor consultation and booking platform featuring three-tier architecture (Patient, Doctor, Admin), atomic scheduling locks, WebRTC video calls, and Stripe/Razorpay payments.",
-      longDescription: "An enterprise-grade, full-stack healthcare ecosystem built for seamless doctor-patient interactions. Solves double-booking with atomic database locks, incorporates WebRTC and Socket.io for end-to-end encrypted live video appointments, and implements a resilient payment refund engine with cryptographic webhook deduplication for Stripe and Razorpay.",
-      highlights: [
-        "Three-tier portal: Patient Booking, Doctor Workspace & Admin Moderation",
-        "Atomic concurrency locks preventing double-booking of specialist slots",
-        "Real-time WebRTC authenticated video rooms and Socket.io chat",
-        "Dual payment integration (Stripe & Razorpay) with idempotent webhooks",
-        "Digital prescription (Rx) generator and consultation history"
-      ],
-      tags: ["React.js", "Node.js", "Express.js", "MongoDB", "WebRTC", "Socket.io", "Stripe", "Razorpay", "TailwindCSS"],
-      category: "Full Stack",
-      github: "https://github.com/Tushar-1208-cyber/Prescripto",
-      demo: "https://prescripto-frontend-kappa-coral.vercel.app",
-      imageClass: "from-emerald-500/20 via-teal-600/20 to-cyan-600/20",
-      bentoClass: "md:col-span-1"
-    },
-    {
-      id: "astro-ai",
-      title: "Astro AI",
-      subtitle: "Privacy-First Educational Assistant Powered by Fine-Tuned Local LLMs",
-      description: "On-device AI tutor powered by a custom fine-tuned TinyLlama 1.1B model on GPU. Delivers cloud-independent automated quiz generation, intelligent answer grading, and multi-lingual voice tutoring.",
-      longDescription: "A privacy-centric educational AI platform designed for students and educators. Eliminates cloud API dependencies and recurring token bills by running a locally fine-tuned TinyLlama 1.1B LLM over a GPU-accelerated FastAPI microservice. Features automated test and quiz generation from study notes, semantic natural language grading, and speech-to-text voice tutoring.",
-      highlights: [
-        "Custom fine-tuned TinyLlama 1.1B LLM running 100% on-device (zero cloud leaks)",
-        "GPU-accelerated FastAPI backend with CUDA pipeline optimization",
-        "Automated curriculum quiz generation & smart semantic essay grading",
-        "Multi-lingual interactive tutor with speech recognition and voice input",
-        "Modern Next.js responsive interface with real-time streaming tokens"
-      ],
-      tags: ["Next.js 15", "FastAPI", "Python", "TinyLlama 1.1B", "PyTorch / CUDA", "HuggingFace", "TailwindCSS"],
-      category: "AI/ML",
-      github: "https://github.com/Tushar-1208-cyber/Astro-AI--Gen-Ai_Project",
-      demo: "https://astro-ai-genai-fso7meubz-tushar-1208-cybers-projects.vercel.app",
-      imageClass: "from-purple-600/20 via-indigo-600/20 to-blue-600/20",
+      imageClass: "from-blue-600/20 via-violet-600/20 to-indigo-600/20",
       bentoClass: "md:col-span-1"
     },
     {
       id: "ai-customer-sentiment",
-      title: "AI Customer Sentiment Engine",
+      title: "AI Customer Sentiment Analysis & Business Insight Engine",
       subtitle: "Aspect-Based NLP Analytics & Review Intelligence Pipeline",
-      description: "Advanced NLP pipeline analyzing thousands of customer reviews with Aspect-Based Sentiment Analysis (ABSA) to isolate feature-level satisfaction (camera, battery, price) and churn signals.",
-      longDescription: "An industrial-strength machine learning and NLP business intelligence pipeline. Goes beyond basic polarity classification to perform Aspect-Based Sentiment Analysis (ABSA), extracting specific entities and calculating granular sentiment vectors per product attribute. Surfaces real-time churn alerts, keyword trends, and interactive executive dashboards.",
+      description: "NLP pipeline analyzing customer reviews with Aspect-Based Sentiment Analysis (ABSA) to surface feature-level satisfaction, churn signals, and interactive business insights.",
+      longDescription: "An NLP and machine learning business intelligence pipeline built in Python. Performs Aspect-Based Sentiment Analysis (ABSA) on product reviews to extract specific product attributes and measure feature-level sentiment, surfaced through an interactive Streamlit dashboard.",
+      problemStatement: "Standard positive/negative review scores hide which specific product features (such as battery, camera, or pricing) are driving customer dissatisfaction.",
+      solution: "Uses transformer-based NLP and Aspect-Based Sentiment Analysis (ABSA) in Python to extract product aspects, score per-feature sentiment, and visualize trends in Streamlit.",
       highlights: [
-        "Aspect-Based Sentiment Analysis (ABSA) for pinpoint product feature scoring",
-        "Processed and vectorized 50,000+ unstructured e-commerce reviews",
-        "Automated customer churn signal detection and critical alert triggers",
-        "Interactive analytics dashboards with sentiment distribution charts",
-        "Modular pipeline supporting BERT/RoBERTa embeddings and TF-IDF baselines"
+        "Aspect-Based Sentiment Analysis (ABSA) for feature-level sentiment scoring",
+        "End-to-end Python NLP preprocessing and vectorization pipeline",
+        "Transformer embeddings combined with Scikit-Learn baselines",
+        "Interactive analytics dashboard built with Streamlit and Matplotlib",
+        "Automated keyword trend and negative-feedback signal extraction"
       ],
       tags: ["Python", "NLP / ABSA", "Transformers", "Scikit-Learn", "Pandas", "Matplotlib", "Streamlit"],
       category: "AI/ML",
       github: "https://github.com/Tushar-1208-cyber/AI-Customer_Sentiment_Analysis_and_Business_Insight_Engline_Using_NLP",
       demo: "https://ai-customer-sentiment-engine.vercel.app",
-      imageClass: "from-amber-500/20 via-orange-600/20 to-red-600/20",
+      imageClass: "from-indigo-600/20 via-purple-600/20 to-blue-600/20",
       bentoClass: "md:col-span-2"
+    },
+    {
+      id: "insuremate-ai",
+      title: "InsureMate-AI",
+      subtitle: "Multi-Model RAG Assistant for Insurance Policy Analysis",
+      description: "AI-powered insurance policy assistant using Retrieval-Augmented Generation (RAG) and a multi-model pipeline (Qwen 2.5, CodeLlama, Phi-3 Mini) to answer and validate policy questions.",
+      longDescription: "InsureMate-AI helps users understand complex insurance policy documents through natural language Q&A. It combines RAG-based semantic retrieval with automatic question complexity routing across Qwen 2.5 and CodeLlama, followed by answer validation with Phi-3 Mini inside a Dockerized setup.",
+      problemStatement: "Insurance policy documents are dense and legalistic, making it difficult for policyholders to find accurate coverage answers without hallucinations.",
+      solution: "Retrieves relevant policy clauses via RAG, routes simple vs. complex queries to Qwen 2.5 or CodeLlama, and validates grounded responses using Phi-3 Mini.",
+      highlights: [
+        "Document upload and RAG-based semantic retrieval over policy text",
+        "Automatic query complexity classification and multi-model routing",
+        "Qwen 2.5 for fast queries and CodeLlama for complex reasoning",
+        "Answer validation stage using Phi-3 Mini for grounded responses",
+        "Containerized with Docker for reproducible deployment"
+      ],
+      tags: ["Python", "RAG", "Qwen 2.5", "CodeLlama", "Phi-3 Mini", "Docker"],
+      category: "AI/ML",
+      github: "https://github.com/Tushar-1208-cyber/InsureMate-AI",
+      imageClass: "from-purple-600/20 via-fuchsia-600/20 to-blue-600/20",
+      bentoClass: "md:col-span-1"
+    },
+    {
+      id: "prescripto",
+      title: "Prescripto",
+      subtitle: "Full-Stack Healthcare & Teleconsultation Platform",
+      description: "MERN stack doctor consultation and appointment platform with role-based access (Patient, Doctor, Admin), concurrency-safe slot booking, WebRTC video calls, and Stripe/Razorpay payments.",
+      longDescription: "A full-stack healthcare booking and teleconsultation system built on the MERN stack. Implements role-based portals for patients, doctors, and administrators, atomic slot locking to prevent double-booking, live WebRTC video consultations, and Stripe/Razorpay payment workflows.",
+      problemStatement: "Clinic scheduling systems frequently suffer from concurrent slot double-bookings and fragmented teleconsultation and payment workflows.",
+      solution: "Implements three-tier role-based access control on Node.js/Express/MongoDB with atomic booking locks, WebRTC + Socket.io video rooms, and integrated Stripe/Razorpay payments.",
+      highlights: [
+        "Three-tier role-based portals: Patient, Doctor, and Admin",
+        "Atomic scheduling locks preventing double-booking of appointment slots",
+        "Real-time WebRTC video consultations and Socket.io chat",
+        "Stripe and Razorpay payment integration with webhook handling",
+        "Digital prescription management and appointment history"
+      ],
+      tags: ["React.js", "Node.js", "Express.js", "MongoDB", "WebRTC", "Socket.io", "Stripe", "Razorpay", "TailwindCSS"],
+      category: "Full Stack",
+      github: "https://github.com/Tushar-1208-cyber/Prescripto",
+      demo: "https://prescripto-frontend-kappa-coral.vercel.app",
+      imageClass: "from-emerald-500/20 via-teal-600/20 to-blue-600/20",
+      bentoClass: "md:col-span-1"
+    },
+    {
+      id: "credit-card-management",
+      title: "Credit Card Management System",
+      subtitle: "Banking Operations & Risk-Control Portal",
+      description: "Web-based credit card account management and risk-control portal built with Next.js, React, TypeScript, and PostgreSQL supporting multi-role banking workflows and billing automation.",
+      longDescription: "A credit card account management and risk-control web application simulating retail banking operations. Provides dedicated workflows for Administrators, Employees, Managers, and Customers to manage card issuance, process transactions, generate weekly billing statements, and monitor account risk.",
+      problemStatement: "Retail credit card operations require strict role separation across customers, staff, managers, and admins alongside accurate transaction and delinquency tracking.",
+      solution: "Provides a type-safe Next.js + PostgreSQL portal with four role-based interfaces, automated weekly billing statements, audit logging, and a risk analysis module.",
+      highlights: [
+        "Four-role access control: Administrator, Employee, Manager, and Customer",
+        "Credit account issuance, transaction processing, and payment tracking",
+        "Automated weekly billing statement generation",
+        "Administrative action audit logs and credit risk evaluation module",
+        "Built with Next.js, React, TypeScript, PostgreSQL, and Tailwind CSS"
+      ],
+      tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "TailwindCSS"],
+      category: "Full Stack",
+      github: "https://github.com/Tushar-1208-cyber/Credit_Card_Management_System",
+      demo: "https://credit-card-management-system-main.vercel.app",
+      imageClass: "from-blue-500/20 via-cyan-600/20 to-indigo-600/20",
+      bentoClass: "md:col-span-1"
     },
     {
       id: "securepatch",
       title: "SecurePatch",
-      subtitle: "Autonomous AI Vulnerability Scanner & Automated Patch Verification",
-      description: "Automated software security pipeline that detects vulnerabilities in Python repositories via Bandit AST scans and synthesizes verified, regression-tested code patches using local LLMs.",
-      longDescription: "An AI-assisted cyber vulnerability detection and automated patch verification system. Ingests Python codebases, performs Bandit AST security scans, analyzes vulnerable code context using Abstract Syntax Trees, and orchestrates local LLMs to generate precise security fixes. Validates synthesized patches inside isolated Docker test runners against automated test suites.",
+      subtitle: "Automated AI Vulnerability Scanner & Patch Verification",
+      description: "Automated security pipeline that detects vulnerabilities in Python repositories via Bandit AST scans and synthesizes regression-tested patches using local LLMs inside Docker.",
+      longDescription: "An AI-assisted vulnerability detection and patch verification system for Python codebases. Combines Bandit AST static analysis with local LLM code synthesis and executes generated patches inside isolated Docker test runners to verify fixes.",
+      problemStatement: "Static analysis tools flag security vulnerabilities in codebases, but triaging findings and writing verified fixes remains manual and time-consuming.",
+      solution: "Pairs Bandit AST vulnerability scanning with AST context extraction and local LLM patch generation, validating each candidate fix inside isolated Docker test containers.",
       highlights: [
-        "Automated Bandit AST static vulnerability discovery & severity classification",
-        "AST source context analysis for high-fidelity patch generation",
-        "Multi-LLM benchmark evaluation measuring patch safety and compile rates",
-        "Isolated Docker container execution for zero-risk patch verification",
-        "Automated CI/CD security regression test runner"
+        "Automated Bandit AST static vulnerability scanning",
+        "AST source context extraction for targeted patch synthesis",
+        "Multi-LLM evaluation of patch compilation and test pass rates",
+        "Isolated Docker container execution for patch verification",
+        "FastAPI backend with CI/CD regression test workflow"
       ],
-      tags: ["Python", "FastAPI", "Docker", "Bandit AST", "LLM Code Synthesis", "Cybersecurity", "CI/CD Pipeline"],
+      tags: ["Python", "FastAPI", "Docker", "Bandit AST", "LLM Code Synthesis", "CI/CD Pipeline"],
       category: "AI/ML",
       github: "https://github.com/Tushar-1208-cyber/SecurePatch",
       demo: "https://securepatch-4hgfxjcaj-tushar-1208-cybers-projects.vercel.app",
-      imageClass: "from-rose-600/20 via-pink-600/20 to-purple-600/20",
-      bentoClass: "md:col-span-3"
+      imageClass: "from-rose-600/20 via-purple-600/20 to-indigo-600/20",
+      bentoClass: "md:col-span-1"
     }
   ] as Project[],
 
   experience: [
     {
       id: "rannlab",
-      role: "UI/UX Intern",
+      role: "UI/UX Design Intern",
       company: "Rannlab Technologies Pvt. Ltd.",
       period: "June 2025 – July 2025",
       location: "Internship",
