@@ -48,30 +48,32 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Tushar Gupta | Full Stack & AI Developer",
-  description: "Creative Full Stack & AI Developer specializing in React, Node.js, C++, and Generative AI integrations. Developing fast, highly-scalable, and premium web systems.",
+  title: "Tushar Gupta | AI & Software Developer",
+  description: "Computer Science Engineering student building AI-powered applications, intelligent solutions, and modern full-stack software.",
   keywords: [
     "Tushar Gupta",
+    "AI & Software Developer",
+    "AI-Agentic Engineer",
     "Full Stack Developer",
-    "AI Developer",
-    "React Developer",
-    "Software Engineer",
-    "System Architecture",
+    "Machine Learning",
+    "LLM Integration",
+    "Next.js",
+    "FastAPI",
     "Portfolio"
   ],
   authors: [{ name: "Tushar Gupta", url: "https://github.com/Tushar-1208-cyber" }],
   creator: "Tushar Gupta",
   robots: "index, follow",
   openGraph: {
-    title: "Tushar Gupta | Full Stack & AI Developer",
-    description: "Creative Full Stack Developer specializing in React, Node.js, C++, and AI integrations.",
+    title: "Tushar Gupta | AI & Software Developer",
+    description: "Computer Science Engineering student building AI-powered applications, intelligent solutions, and modern full-stack software.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tushar Gupta | Full Stack & AI Developer",
-    description: "Creative Full Stack Developer specializing in React, Node.js, C++, and AI integrations.",
+    title: "Tushar Gupta | AI & Software Developer",
+    description: "Computer Science Engineering student building AI-powered applications, intelligent solutions, and modern full-stack software.",
   }
 };
 
