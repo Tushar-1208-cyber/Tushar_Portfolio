@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Sparkles, X, Globe, CheckCircle2 } from "lucide-react";
 import { portfolioData, Project } from "@/data/portfolioData";
@@ -186,10 +187,12 @@ export default function Projects() {
         </motion.div>
       </div>
 
-      {/* Deep Immersive Modal Preview Overlay */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
+      {/* Deep Immersive Modal Preview Overlay (portaled to body to escape backdrop-filter containing block) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedProject && (
+              <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
             {/* Backdrop Blur overlay */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -233,17 +236,48 @@ export default function Projects() {
 
               {/* Scrollable Content Body */}
               <div className="my-6 space-y-5 overflow-y-auto pr-2 flex-1">
-                {/* Long Description Text */}
-                <div className="text-neutral-300 text-sm md:text-base leading-relaxed font-poppins">
-                  {selectedProject.longDescription}
+                {/* Project Overview */}
+                <div className="space-y-1.5">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-violet-400">
+                    Project Overview
+                  </span>
+                  <p className="text-neutral-300 text-sm md:text-base leading-relaxed font-poppins">
+                    {selectedProject.longDescription}
+                  </p>
                 </div>
 
-                {/* Key Architecture Highlights */}
+                {/* Problem Statement & Solution */}
+                {(selectedProject.problemStatement || selectedProject.solution) && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    {selectedProject.problemStatement && (
+                      <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
+                        <span className="text-[10px] uppercase font-mono tracking-wider text-rose-300 font-semibold block">
+                          Problem Statement
+                        </span>
+                        <p className="text-xs md:text-sm text-neutral-300 font-poppins leading-relaxed">
+                          {selectedProject.problemStatement}
+                        </p>
+                      </div>
+                    )}
+                    {selectedProject.solution && (
+                      <div className="p-4 rounded-2xl bg-white/[0.02] border border-violet-500/20 space-y-1.5">
+                        <span className="text-[10px] uppercase font-mono tracking-wider text-violet-300 font-semibold block">
+                          Solution / How It Works
+                        </span>
+                        <p className="text-xs md:text-sm text-neutral-300 font-poppins leading-relaxed">
+                          {selectedProject.solution}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Key Features */}
                 {selectedProject.highlights && selectedProject.highlights.length > 0 && (
                   <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2.5">
                     <span className="text-[11px] uppercase font-mono tracking-wider text-primary font-semibold flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      Key Capabilities & Engineering
+                      Key Features
                     </span>
                     <ul className="space-y-2 mt-2">
                       {selectedProject.highlights.map((h, i) => (
@@ -313,7 +347,9 @@ export default function Projects() {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }
