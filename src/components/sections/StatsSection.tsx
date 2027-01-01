@@ -59,7 +59,6 @@ export default function StatsSection() {
 
   useEffect(() => {
     let isMounted = true;
-    setCacheBuster(`?t=${Date.now()}`);
 
     async function fetchLiveMetrics() {
       try {
@@ -67,6 +66,7 @@ export default function StatsSection() {
         if (!res.ok) return;
         const data = await res.json();
         if (isMounted && data?.leetcode && data?.github) {
+          setCacheBuster(`?t=${Date.now()}`);
           setMetrics({
             leetcode: {
               totalSolved: data.leetcode.totalSolved || 229,
