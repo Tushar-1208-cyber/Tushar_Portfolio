@@ -54,7 +54,7 @@ export const portfolioData = {
       "I build practical AI-powered applications and end-to-end web systems—ranging from local LLM fine-tuning and RAG pipelines to scalable REST APIs and modern React/Next.js interfaces. Previously, I worked as a UI/UX Design Intern at Rannlab Technologies (June–July 2025), designing interfaces and admin dashboards."
     ],
     stats: [
-      { label: "DSA Solved", value: "225+" },
+      { label: "DSA Solved", value: "229" },
       { label: "Projects", value: "15+" }
     ],
     socials: {
@@ -169,24 +169,46 @@ export const portfolioData = {
     {
       id: "astro-ai",
       title: "Astro-AI",
-      subtitle: "Privacy-First Educational Assistant Powered by Local Fine-Tuned LLM",
-      description: "On-device educational AI platform powered by a custom fine-tuned TinyLlama 1.1B model over FastAPI and Next.js. Delivers cloud-independent quiz generation, grading, and multi-lingual voice tutoring.",
-      longDescription: "Astro-AI is a privacy-focused educational platform utilizing a custom fine-tuned TinyLlama 1.1B Large Language Model. Built with Next.js 15 and a Python FastAPI backend, it runs locally on GPU/CPU without relying on external cloud LLM APIs.",
-      problemStatement: "Schools and educators often cannot send student data to external cloud LLM APIs due to privacy concerns and recurring token costs.",
-      solution: "Runs a custom fine-tuned TinyLlama 1.1B model locally behind a GPU-accelerated FastAPI inference service paired with a Next.js 15 interface for quizzes, grading, and voice-assisted tutoring.",
+      subtitle: "Local LLM Educational Platform with FastAPI, MongoDB & Next.js",
+      description: "Privacy-focused educational web application built with a Next.js frontend, FastAPI backend, MongoDB persistence, JWT + bcrypt authentication, and a locally hosted TinyLlama model for AI generation.",
+      longDescription: "Astro-AI is an educational platform that runs AI generation using a locally hosted TinyLlama model instead of external cloud LLM APIs. Built with a Next.js frontend and a Python FastAPI backend, it uses MongoDB for data storage and secures user accounts with JWT authentication and bcrypt password hashing.",
+      problemStatement: "Educational tools that rely on cloud LLM APIs introduce recurring token costs and send student and teacher data to third-party servers.",
+      solution: "Hosts a fine-tuned TinyLlama model locally behind a FastAPI backend paired with a Next.js frontend, using MongoDB for persistence and JWT with bcrypt for secure authentication.",
       highlights: [
-        "Custom fine-tuned TinyLlama 1.1B LLM running locally (no cloud LLM dependency)",
-        "GPU-accelerated FastAPI backend with PyTorch and CUDA inference",
-        "Automated quiz generation, rubric creation, and smart assessment tools",
-        "Multi-lingual academic tutor with speech recognition and TTS support",
-        "Next.js 15 App Router frontend with TypeScript and Tailwind CSS"
+        "AI generation powered by a locally hosted TinyLlama model (no cloud LLM APIs)",
+        "Next.js frontend connected to a Python FastAPI backend",
+        "MongoDB database for storing user accounts and educational data",
+        "JWT authentication with bcrypt password hashing",
+        "Automated quiz generation and study support workflows"
       ],
-      tags: ["Next.js 15", "FastAPI", "Python", "TinyLlama 1.1B", "PyTorch", "CUDA", "HuggingFace", "TailwindCSS"],
+      tags: ["Next.js", "FastAPI", "Python", "TinyLlama", "MongoDB", "JWT", "bcrypt", "TailwindCSS"],
       category: "AI/ML",
       github: "https://github.com/Tushar-1208-cyber/Astro-AI--Gen-Ai_Project",
       demo: "https://astro-ai-genai-fso7meubz-tushar-1208-cybers-projects.vercel.app",
       imageClass: "from-violet-600/20 via-indigo-600/20 to-blue-600/20",
       bentoClass: "md:col-span-2"
+    },
+    {
+      id: "agripest",
+      title: "AgriPest – AI-Powered Pest Detection for Farmers",
+      subtitle: "Bilingual Crop Protection & Pest Identification PWA",
+      description: "Bilingual (English/Hindi) agricultural PWA with a Flask backend, Gemini Vision integration for pest and crop disease identification, SQLite persistence, image upload history, and import/export support.",
+      longDescription: "AgriPest is an AI-powered pest detection and crop protection web application built for farmers. It pairs a bilingual (English and Hindi) frontend PWA with a Flask backend, integrating Gemini Vision and an EfficientNetB0 classifier for image-based pest identification, SQLite database persistence for identification history, and data import/export functionality.",
+      problemStatement: "Farmers often lack accessible, bilingual tools to quickly identify agricultural pests and keep organized records of field observations.",
+      solution: "Combines a Flask backend and Gemini Vision integration with image upload, SQLite-backed identification history, English/Hindi localization, and import/export functionality.",
+      highlights: [
+        "Flask backend deployed on Hugging Face Spaces with Vercel PWA frontend",
+        "Gemini Vision integration for image-based pest and crop disease identification",
+        "SQLite database persistence for storing identification records and image history",
+        "English and Hindi localization across the user interface",
+        "Import and export functionality for saved identification records"
+      ],
+      tags: ["Python", "Flask", "Gemini Vision", "TensorFlow / Keras", "SQLite", "JavaScript", "PWA"],
+      category: "AI/ML",
+      github: "https://github.com/Tushar-1208-cyber/AI_PROJECT",
+      demo: "https://agripest-ai.vercel.app/",
+      imageClass: "from-emerald-600/20 via-teal-600/20 to-blue-600/20",
+      bentoClass: "md:col-span-1"
     },
     {
       id: "ai-website-generator",

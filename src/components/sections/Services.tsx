@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { LayoutGrid, Cpu, Smartphone, Layers, BrainCircuit, Sparkles, ShieldCheck } from "lucide-react";
+import { LayoutGrid, Cpu, BrainCircuit, Sparkles, Bot, Palette } from "lucide-react";
 
 interface Service {
   title: string;
@@ -12,40 +12,34 @@ interface Service {
 
 const servicesData: Service[] = [
   {
-    title: "Full Stack Web Apps",
-    description: "Building end-to-end, high-performance web systems on Next.js 15, React, and modular serverless infrastructures with clean, responsive interfaces.",
+    title: "AI Application Development",
+    description: "Building practical AI-powered applications integrating LLMs (TinyLlama, Gemini, Qwen, CodeLlama), RAG pipelines, and prompt workflows with FastAPI, Flask, and Next.js.",
+    icon: <Bot className="h-6 w-6 text-violet-400" />,
+    badge: "LLMs & RAG"
+  },
+  {
+    title: "Backend Development & API Integration",
+    description: "Developing structured REST APIs and backend services with FastAPI, Flask, Node.js, and Express.js, using JWT authentication, bcrypt, and MongoDB, PostgreSQL, or SQLite.",
+    icon: <Cpu className="h-6 w-6 text-blue-400" />,
+    badge: "FastAPI / Node.js"
+  },
+  {
+    title: "Full-Stack Web Development",
+    description: "Creating responsive end-to-end web applications with React, Next.js, TypeScript, and the MERN stack, connecting clean user interfaces to reliable database backends.",
     icon: <LayoutGrid className="h-6 w-6 text-primary" />,
     badge: "Next.js / MERN"
   },
   {
-    title: "Robust Backend APIs",
-    description: "Developing highly secure, microservice-based server controllers utilizing Node.js, Express, and FastAPI, mapped to optimized database structures.",
-    icon: <Cpu className="h-6 w-6 text-[#7c3aed]" />,
-    badge: "Node.js / Python"
-  },
-  {
-    title: "System Design & Scale",
-    description: "Architecting high-scale applications incorporating secure caching layers, distributed vector indexes, atomic concurrency locks, and load balancing.",
-    icon: <Layers className="h-6 w-6 text-[#2563eb]" />,
-    badge: "High Performance"
-  },
-  {
-    title: "Generative AI Integrations",
-    description: "Orchestrating smart application layers utilizing custom fine-tuned LLMs, LangGraph workflows, real-time STT/TTS channels, and semantic search.",
+    title: "AI/ML Application Integration",
+    description: "Integrating machine learning, computer vision (TensorFlow/Keras, Gemini Vision), and NLP sentiment analysis models into usable web tools and dashboards.",
     icon: <BrainCircuit className="h-6 w-6 text-emerald-400" />,
-    badge: "RAG & LLMs"
+    badge: "ML / Vision / NLP"
   },
   {
-    title: "Immersive UI/UX Engineering",
-    description: "Crafting fluid interactive interfaces incorporating 3D Canvas shaders, custom GSAP timelines, Lenis smooth scrolling, and micro-interactions.",
-    icon: <Smartphone className="h-6 w-6 text-pink-400" />,
-    badge: "Framer / Three.js"
-  },
-  {
-    title: "DevOps & Cloud Security",
-    description: "Deploying automated CI/CD pipelines, containerized microservices with Docker, AST static vulnerability scans, and cloud hosting across Vercel and Render.",
-    icon: <ShieldCheck className="h-6 w-6 text-cyan-400" />,
-    badge: "Docker / CI/CD"
+    title: "UI/UX Design",
+    description: "Designing user-centric wireframes, interactive prototypes, admin dashboards, and visual assets using Figma and Canva as a supporting product capability.",
+    icon: <Palette className="h-6 w-6 text-pink-400" />,
+    badge: "Figma / Canva"
   }
 ];
 

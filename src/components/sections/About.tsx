@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Code2 } from "lucide-react";
 import Image from "next/image";
@@ -36,6 +36,28 @@ const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function About() {
+  const [dsaSolved, setDsaSolved] = useState<number>(229);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function syncLeetCodeCount() {
+      try {
+        const res = await fetch("/api/metrics");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (isMounted && typeof data?.leetcode?.totalSolved === "number") {
+          setDsaSolved(data.leetcode.totalSolved);
+        }
+      } catch {
+        // Keep fallback 229 matching /api/metrics
+      }
+    }
+    syncLeetCodeCount();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section 
       id="about" 
@@ -105,8 +127,7 @@ export default function About() {
           >
             <div className="px-4 py-6 text-center hover:bg-white/[0.02] transition-colors duration-300">
               <div className="flex items-baseline justify-center gap-0.5">
-                <span className="text-3xl font-bold text-white md:text-4xl font-instrument">225</span>
-                <span className="text-sm font-semibold text-accent-pink font-instrument">+</span>
+                <span className="text-3xl font-bold text-white md:text-4xl font-instrument">{dsaSolved}</span>
               </div>
               <span className="mt-2 block text-[9px] uppercase tracking-[0.2em] text-neutral-500 font-mono">
                 DSA Solved
